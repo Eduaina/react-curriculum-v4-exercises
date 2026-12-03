@@ -30,12 +30,12 @@ export function QuestionItem({ question }) {
   };
 
   const handleSave = () => {
-    // Hint: Use UPDATE_QUESTION_TEXT action with workingText
+    if (!workingText.trim()) return; // FIX: block empty question text
     dispatch({
       type: 'UPDATE_QUESTION_TEXT',
       payload: {
         id: question.id,
-        newText: workingText,
+        newText: workingText.trim(),
       },
     });
   };
@@ -87,18 +87,20 @@ export function QuestionItem({ question }) {
   };
 
   const handleSaveOption = () => {
+    if (!workingOptionText.trim()) return; // FIX: block empty option text
     dispatch({
       type: 'UPDATE_OPTION_TEXT',
       payload: {
         questionId: question.id,
         optionIndex: editingOptionIndex,
-        newText: workingOptionText,
+        newText: workingOptionText.trim(),
       },
     });
     handleCancelEditOption();
   };
 
   const handleDeleteOption = (index) => {
+    handleCancelEditOption(); // FIX: indexes shift after delete, so close any open option edit
     dispatch({
       type: 'DELETE_OPTION_FROM_QUESTION',
       payload: { questionId: question.id, optionIndex: index },
@@ -194,6 +196,7 @@ export function QuestionItem({ question }) {
                       <button
                         className={styles['option-delete-btn']}
                         onClick={() => handleDeleteOption(index)}
+                        disabled={question.options.length <= 2} // FIX: required by instructions
                       >
                         Delete
                       </button>
@@ -205,7 +208,7 @@ export function QuestionItem({ question }) {
           </ul>
           <div className={styles['option-actions']}>
             <button className={styles['add-option']} onClick={handleAddOption}>
-              Add Option
+              + Add Option
             </button>
           </div>
         </div>
