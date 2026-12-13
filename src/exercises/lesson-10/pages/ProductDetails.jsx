@@ -1,13 +1,13 @@
 import { Link, useParams } from 'react-router';
 
 export default function ProductDetails({ products }) {
-  const { id } = useParams();
+  const id = null;
 
   const product = products.find((p) => p.id === id);
 
   return (
     <section>
-      <h2>Product Details: {id}</h2>
+      <h2>Product Details</h2>``
       {product ? (
         <div
           style={{ border: '1px solid #ddd', borderRadius: 10, padding: 12 }}
@@ -28,9 +28,7 @@ export default function ProductDetails({ products }) {
           No product found for id: <code>{String(id)}</code>
         </p>
       )}
-      <Link style={{ marginTop: 12 }} to="/lessons/lesson-10/">
-        Go Home
-      </Link>
+      <div style={{ marginTop: 12 }}>Go Home</div>
     </section>
   );
 }

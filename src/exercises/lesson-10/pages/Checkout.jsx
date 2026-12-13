@@ -1,15 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 
 export default function Checkout() {
-  const navigate = useNavigate();
+  const navigate = null;
 
-  function handleGoHome() {
-    navigate('/lessons/lesson-10/');
-  }
+  function handleGoHome() {}
 
-  function handleBack() {
-    navigate(-1);
-  }
+  function handleBack() {}
 
   return (
     <section>
